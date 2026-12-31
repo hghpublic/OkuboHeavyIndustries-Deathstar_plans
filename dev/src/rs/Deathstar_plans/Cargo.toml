@@ -1,0 +1,18 @@
+[package]
+name = "deathstar_plans"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+eframe = "0.38.1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["default_fonts", "glow"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["HtmlCanvasElement"] }
+web-time = "1"

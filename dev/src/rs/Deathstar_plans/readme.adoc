@@ -1,0 +1,54 @@
+= Deathstar Plans Rust port
+
+The native desktop app and the WebAssembly app share the same animation and
+128x64 framebuffer. Browser playback does not replace native desktop acceptance.
+
+== Rendering
+
+Smooth wireframe rendering is enabled by default for every scene.
+It draws the existing projected edges directly with egui, using the same scene
+timing, visibility rules, and clip window. Wireframe coordinates retain fractional
+precision and scale continuously to the available window size, preserving the
+2:1 display aspect ratio. Lines and vertex markers use thin display-sized strokes
+rather than enlarged OLED pixels. Startup flashes and cursors use vector shapes;
+explosion, trench, and boom frames trace the bitmap silhouettes and holes as thin
+vector outlines. Blank frames stay in vector mode. Uncheck `Smooth wireframe` to use pixel rendering
+for the entire sequence without restarting playback.
+
+== Desktop
+
+[source,sh]
+----
+cargo run
+----
+
+== Browser
+
+Install the `wasm32-unknown-unknown` Rust target and the `wasm-bindgen-cli`
+version matching `wasm-bindgen` in `Cargo.lock`. Then, from this directory:
+
+[source,sh]
+----
+cargo build --locked --release --lib --target wasm32-unknown-unknown
+wasm-bindgen --target web --out-dir web/pkg \
+  target/wasm32-unknown-unknown/release/deathstar_plans.wasm
+python3 -m http.server 8000 --bind 127.0.0.1 --directory web
+----
+
+Open `http://127.0.0.1:8000/`. Serve the files over HTTP rather than opening
+the HTML file directly. The generated `web/pkg` files are ignored by Git.
+
+The tools used for the initial browser check were installed inside this
+workspace under `target/local-rustup` and `target/local-tools`; the Cargo cache
+is under `target/local-cargo-home`. If those directories are present, use them
+in the current shell without changing global settings:
+
+[source,sh]
+----
+export RUSTUP_HOME="$PWD/target/local-rustup"
+export CARGO_HOME="$PWD/target/local-cargo-home"
+export PATH="$PWD/target/local-tools/bin:$PATH"
+rustup run 1.99.1 cargo build --locked --release --lib --target wasm32-unknown-unknown
+----
+
+Then run the `wasm-bindgen` and HTTP server commands above.

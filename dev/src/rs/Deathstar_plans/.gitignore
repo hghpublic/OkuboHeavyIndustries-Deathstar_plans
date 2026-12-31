@@ -1,0 +1,6 @@
+/target/
+/debug/
+/release/
+/web/pkg/
+*.rs.bk
+.DS_Store

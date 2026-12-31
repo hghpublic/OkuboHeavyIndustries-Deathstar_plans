@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deathstar Plans</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; background: #000; color: #fff; }
+    canvas { display: block; width: 100%; height: 100%; }
+    #status { position: absolute; top: 1rem; left: 1rem; font: 16px sans-serif; }
+  </style>
+</head>
+<body>
+  <canvas id="deathstar" aria-label="Deathstar Plans animation"></canvas>
+  <p id="status" role="status">Loading animation...</p>
+  <script type="module">
+    const status = document.getElementById("status");
+    try {
+      const { default: init, WebApp } = await import("./pkg/deathstar_plans.js");
+      await init();
+      const app = new WebApp();
+      await app.start(document.getElementById("deathstar"));
+      status.remove();
+    } catch (error) {
+      status.textContent = `Unable to start animation: ${error}`;
+      console.error("Unable to start animation", error);
+    }
+  </script>
+</body>
+</html>
