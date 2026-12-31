@@ -1,0 +1,120 @@
+batch_id: "B04"
+completed_tasks: ["T012", "T013"]
+blocked_tasks: []
+files_changed:
+  T012:
+    - file: "dev/src/rs/Deathstar_plans/src/display.rs"
+      change_type: "modified"
+      description: "Draw opaque XBM pixels using LSB-first bits, padded rows, checked input lengths, and display clipping."
+  T013:
+    - file: "dev/src/rs/Deathstar_plans/src/animation.rs"
+      change_type: "modified"
+      description: "Play source frame ranges at 100 ms per frame and preserve the preceding grid's buffer clears."
+    - file: "dev/docs/project/plan.md"
+      change_type: "modified"
+      description: "Mark T012 and T013 complete."
+    - file: "dev/docs/project/checkpoints/tasks-to-impl.yaml"
+      change_type: "modified"
+      description: "Update task completion and requirement traceability."
+    - file: "dev/copilot/handoff.md"
+      change_type: "modified"
+      description: "Update port progress, validation, and remaining work."
+    - file: "dev/copilot/session-history.md"
+      change_type: "modified"
+      description: "Record the bitmap implementation batch."
+    - file: "dev/copilot/prompt-history.md"
+      change_type: "modified"
+      description: "Record the request to continue the port."
+upstream_artifacts_consumed:
+  T012:
+    - artifact: "dev/docs/project/plan.md#T012"
+      used_for: "Bitmap rendering scope, source dimensions, and placement."
+    - artifact: "QtPy_Death_Star_Plans.ino#loop"
+      used_for: "Source draw coordinates and sizes."
+    - artifact: "zoom.h, trench.h, boom.h"
+      used_for: "Static frame data."
+  T013:
+    - artifact: "dev/docs/project/plan.md#T013"
+      used_for: "Frame selection and ordering."
+    - artifact: "dev/docs/project/architecture/units/display-animation-loop/behavior.yaml"
+      used_for: "Scene order, timing, and exclusive frame bounds."
+    - artifact: "QtPy_Death_Star_Plans.ino#loop"
+      used_for: "Source frame loops and 100 ms delays."
+evidence_mapping:
+  T012:
+    - upstream: "QtPy_Death_Star_Plans.ino#loop"
+      output: "dev/src/rs/Deathstar_plans/src/display.rs#draw_xbm"
+      evidence: "Host tests verify XBM row padding, LSB bit order, clipping, short input, and all pixels of the first frame of each scene."
+  T013:
+    - upstream: "QtPy_Death_Star_Plans.ino#loop"
+      output: "dev/src/rs/Deathstar_plans/src/animation.rs"
+      evidence: "Host tests visit each selected index and verify that delayed repaints do not skip frames."
+source_references:
+  T012:
+    source_files:
+      - file: "QtPy_Death_Star_Plans.ino"
+        methods_read: ["loop"]
+      - file: "zoom.h"
+        methods_read: []
+      - file: "trench.h"
+        methods_read: []
+      - file: "boom.h"
+        methods_read: []
+    branches_preserved: 0
+    validations_preserved: 0
+    error_paths_preserved: 0
+    side_effects_preserved: 1
+    notes: "Explosion and trench draw 62x64 at (32,0); boom draws 64x54 at (32,5)."
+  T013:
+    source_files:
+      - file: "QtPy_Death_Star_Plans.ino"
+        methods_read: ["loop"]
+    branches_preserved: 3
+    validations_preserved: 0
+    error_paths_preserved: 0
+    side_effects_preserved: 1
+    notes: "Preserves indices 1-95, 1-99, and 1-99 with 100 ms per frame."
+traceability:
+  - requirement: "REQ-004"
+    plan_item: "5.1"
+    task: "T012, T013"
+    files:
+      - "dev/src/rs/Deathstar_plans/src/display.rs"
+      - "dev/src/rs/Deathstar_plans/src/animation.rs"
+    source_files: ["QtPy_Death_Star_Plans.ino", "zoom.h", "trench.h", "boom.h"]
+    status: "partial"
+  - requirement: "REQ-006"
+    plan_item: "5.1"
+    task: "T012, T013"
+    files:
+      - "dev/src/rs/Deathstar_plans/src/display.rs"
+      - "dev/src/rs/Deathstar_plans/src/animation.rs"
+    source_files: ["zoom.h", "trench.h", "boom.h"]
+    status: "partial"
+  - requirement: "REQ-008"
+    plan_item: "5.1"
+    task: "T012, T013"
+    files:
+      - "dev/src/rs/Deathstar_plans/src/display.rs"
+      - "dev/src/rs/Deathstar_plans/src/animation.rs"
+    source_files: ["QtPy_Death_Star_Plans.ino"]
+    status: "partial"
+protocol_violation: false
+errors: []
+warnings:
+  - "Native-window visual inspection and complete repeat playback remain pending."
+  - "The animation stops after the boom sequence until T014 implements the ending pause and restart."
+  - "The existing sphere clip helper includes x=100, whereas U8g2 clip-window upper bounds are exclusive; geometry clipping needs follow-up."
+test_results:
+  T012:
+    command: "cargo test --offline --locked --manifest-path dev/src/rs/Deathstar_plans/Cargo.toml"
+    passed: 19
+    failed: 0
+    skipped: 0
+    failures: []
+  T013:
+    command: "cargo test --offline --locked --manifest-path dev/src/rs/Deathstar_plans/Cargo.toml"
+    passed: 19
+    failed: 0
+    skipped: 0
+    failures: []

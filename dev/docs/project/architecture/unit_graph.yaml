@@ -1,0 +1,11 @@
+units:
+  - name: display-animation-loop
+    trigger: job
+    trigger_detail: "Arduino runtime calls setup() once and loop() repeatedly"
+    source_anchors:
+      - path: QtPy_Death_Star_Plans.ino
+        line: 201
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs: []

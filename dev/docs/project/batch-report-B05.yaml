@@ -1,0 +1,69 @@
+batch_id: "B05"
+completed_tasks: ["T014"]
+blocked_tasks: []
+files_changed:
+  T014:
+    - file: "dev/src/rs/Deathstar_plans/src/animation.rs"
+      change_type: "modified"
+      description: "Clear the display for five seconds after the final boom frame, reset geometry, and restart the nonblocking sequence."
+    - file: "dev/docs/project/plan.md"
+      change_type: "modified"
+      description: "Mark T014 complete."
+    - file: "dev/docs/project/checkpoints/tasks-to-impl.yaml"
+      change_type: "modified"
+      description: "Record task completion, verification, and requirement traceability."
+    - file: "dev/copilot/handoff.md"
+      change_type: "modified"
+      description: "Update current progress, known risks, and the next task."
+    - file: "dev/copilot/session-history.md"
+      change_type: "modified"
+      description: "Record the repeat-sequence implementation and validation."
+    - file: "dev/copilot/prompt-history.md"
+      change_type: "modified"
+      description: "Record the request to continue the port."
+upstream_artifacts_consumed:
+  T014:
+    - artifact: "dev/docs/project/plan.md#T014"
+      used_for: "Full-sequence restart and nonblocking timing requirements."
+    - artifact: "dev/docs/project/spec.md#REQ-005"
+      used_for: "Repeated playback and ending-pause acceptance criteria."
+    - artifact: "dev/docs/project/architecture/units/display-animation-loop/behavior.yaml"
+      used_for: "Source phase ordering and repeat behavior."
+    - artifact: "QtPy_Death_Star_Plans.ino#loop"
+      used_for: "Final display clear, five-second pause, and startup reset."
+evidence_mapping:
+  T014:
+    - upstream: "QtPy_Death_Star_Plans.ino#loop"
+      output: "dev/src/rs/Deathstar_plans/src/animation.rs"
+      evidence: "Host tests verify a blank five-second pause, reset scale and angle, restarted startup after timely or late repaints, and two full cycles in scene order."
+source_references:
+  T014:
+    source_files:
+      - file: "QtPy_Death_Star_Plans.ino"
+        methods_read: ["loop"]
+    branches_preserved: 1
+    validations_preserved: 0
+    error_paths_preserved: 0
+    side_effects_preserved: 2
+    notes: "The final display clear and five-second delay precede the next startup sequence."
+traceability:
+  - requirement: "REQ-005"
+    plan_item: "6.1"
+    task: "T014"
+    files:
+      - "dev/src/rs/Deathstar_plans/src/animation.rs"
+    source_files:
+      - "QtPy_Death_Star_Plans.ino"
+    status: "partial"
+protocol_violation: false
+errors: []
+warnings:
+  - "Native-window visual inspection and full desktop acceptance remain pending under T015; computer-use could not arm its Escape stop handler."
+  - "The existing sphere clip includes x=100, whereas U8g2 clip-window upper bounds are exclusive."
+test_results:
+  T014:
+    command: "cargo test --offline --locked --manifest-path dev/src/rs/Deathstar_plans/Cargo.toml"
+    passed: 22
+    failed: 0
+    skipped: 0
+    failures: []

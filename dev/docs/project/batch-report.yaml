@@ -1,0 +1,117 @@
+batch_id: "B01"
+completed_tasks: ["T001", "T002", "T003"]
+blocked_tasks: []
+files_changed:
+  T001:
+    - file: "dev/docs/project/research.md"
+      change_type: "modified"
+      description: "Record eframe 0.38.1, Rust compatibility, and setup verification."
+  T002:
+    - file: "dev/src/rs/Deathstar_plans/Cargo.toml"
+      change_type: "modified"
+      description: "Declare the Rust 1.95 minimum supported version."
+    - file: "dev/src/rs/Deathstar_plans/rust-toolchain.toml"
+      change_type: "created"
+      description: "Pin the project toolchain to Rust 1.99.1 with rustfmt."
+    - file: "dev/docs/project/plan.md"
+      change_type: "modified"
+      description: "Record the selected toolchain and dependency versions."
+  T003:
+    - file: "dev/src/rs/Deathstar_plans/src/main.rs"
+      change_type: "modified"
+      description: "Expose the framebuffer module; the existing eframe window and canvas were verified."
+upstream_artifacts_consumed:
+  T001:
+    - artifact: "dev/docs/project/spec.md"
+      used_for: "Desktop-only scope and egui target."
+    - artifact: "dev/docs/project/constitution.md"
+      used_for: "Original-source immutability and focused scope."
+    - artifact: "dev/docs/project/architecture/tech-stack.md"
+      used_for: "Existing Arduino display baseline."
+  T002:
+    - artifact: "dev/docs/project/plan.md"
+      used_for: "Phase 1 setup tasks and Rust project location."
+    - artifact: "dev/docs/project/research.md"
+      used_for: "eframe version and toolchain compatibility."
+  T003:
+    - artifact: "dev/docs/project/spec.md"
+      used_for: "Monochrome 128x64 desktop canvas requirement."
+    - artifact: "dev/docs/project/architecture/units/display-animation-loop/bindings.yaml"
+      used_for: "Scaled desktop canvas and nonblocking UI boundary."
+evidence_mapping:
+  T001:
+    - upstream: "dev/docs/project/spec.md#REQ-007"
+      output: "dev/docs/project/research.md"
+      evidence: "eframe 0.38.1 and desktop-only scope recorded."
+  T002:
+    - upstream: "dev/docs/project/plan.md#Step 1.2"
+      output: "dev/src/rs/Deathstar_plans/Cargo.toml"
+      evidence: "cargo metadata, formatting, tests, and build pass under Rust 1.99.1."
+  T003:
+    - upstream: "dev/docs/project/architecture/units/display-animation-loop/bindings.yaml"
+      output: "dev/src/rs/Deathstar_plans/src/display.rs"
+      evidence: "Four framebuffer tests pass; cargo run remained active for 8 seconds under the pinned toolchain."
+source_references:
+  T003:
+    source_files:
+      - file: "QtPy_Death_Star_Plans.ino"
+        methods_read: ["setup"]
+    branches_preserved: 0
+    validations_preserved: 0
+    error_paths_preserved: 0
+    side_effects_preserved: 0
+    notes: "Canvas setup only; animation behavior remains in later plan phases."
+traceability:
+  - requirement: "REQ-001"
+    plan_item: "1.1, 1.2"
+    task: "T001, T002"
+    files:
+      - "dev/docs/project/research.md"
+      - "dev/src/rs/Deathstar_plans/Cargo.toml"
+      - "dev/src/rs/Deathstar_plans/rust-toolchain.toml"
+    source_files: []
+    status: "completed"
+  - requirement: "REQ-002"
+    plan_item: "1.2"
+    task: "T003"
+    files:
+      - "dev/src/rs/Deathstar_plans/src/main.rs"
+      - "dev/src/rs/Deathstar_plans/src/display.rs"
+    source_files:
+      - "QtPy_Death_Star_Plans.ino"
+    status: "partial"
+  - requirement: "REQ-007"
+    plan_item: "1.1, 1.2"
+    task: "T001, T002, T003"
+    files:
+      - "dev/src/rs/Deathstar_plans/Cargo.toml"
+      - "dev/src/rs/Deathstar_plans/src/main.rs"
+      - "dev/src/rs/Deathstar_plans/src/display.rs"
+    source_files: []
+    status: "partial"
+protocol_violation: false
+errors: []
+warnings:
+  - severity: "MEDIUM"
+    message: "The UI inspection tool could not initialize (escape unavailable). cargo run stayed active for 8 seconds without errors, but visual confirmation of the native window remains pending."
+  - severity: "LOW"
+    message: "rustup component discovery auto-installed Rust 1.99.1 under the user toolchain directory outside the workspace."
+test_results:
+  T001:
+    command: "cd dev/src/rs/Deathstar_plans && cargo metadata --format-version 1 --no-deps"
+    passed: 1
+    failed: 0
+    skipped: 0
+    failures: []
+  T002:
+    command: "cd dev/src/rs/Deathstar_plans && cargo build"
+    passed: 1
+    failed: 0
+    skipped: 0
+    failures: []
+  T003:
+    command: "cd dev/src/rs/Deathstar_plans && cargo test"
+    passed: 4
+    failed: 0
+    skipped: 0
+    failures: []

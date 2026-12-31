@@ -1,0 +1,145 @@
+batch_id: "B03"
+completed_tasks: ["T009", "T010", "T011"]
+blocked_tasks: []
+files_changed:
+  T009:
+    - file: "dev/src/rs/Deathstar_plans/src/animation.rs"
+      change_type: "created"
+      description: "Implement nonblocking startup, flash, and three cursor cycles."
+    - file: "dev/src/rs/Deathstar_plans/src/main.rs"
+      change_type: "modified"
+      description: "Connect animation updates to egui repaint scheduling."
+  T010:
+    - file: "dev/src/rs/Deathstar_plans/src/deathstar.rs"
+      change_type: "modified"
+      description: "Render visible vertices, source-indexed wireframe, clipped lines, frame, and superlaser geometry."
+  T011:
+    - file: "dev/src/rs/Deathstar_plans/src/animation.rs"
+      change_type: "modified"
+      description: "Add source-bounded orientation and zoom phases, plus timed grid progression."
+    - file: "dev/src/rs/Deathstar_plans/src/deathstar.rs"
+      change_type: "modified"
+      description: "Preserve source clip bounds, alternate up/down Y transform, close-up clamping, and superlaser fill."
+    - file: "dev/src/rs/Deathstar_plans/src/main.rs"
+      change_type: "modified"
+      description: "Run animation frames without blocking the desktop event loop."
+    - file: "dev/docs/project/plan.md"
+      change_type: "modified"
+      description: "Mark tasks T009-T011 complete."
+    - file: "dev/docs/project/checkpoints/tasks-to-impl.yaml"
+      change_type: "modified"
+      description: "Record completed tasks, verification, and requirement traceability."
+upstream_artifacts_consumed:
+  T009:
+    - artifact: "dev/docs/project/plan.md#T009"
+      used_for: "Startup scope, source draw order, and timing."
+    - artifact: "dev/docs/project/architecture/units/display-animation-loop/behavior.yaml"
+      used_for: "Preserved startup display side effects and delay sequence."
+    - artifact: "QtPy_Death_Star_Plans.ino#loop,clearOLED"
+      used_for: "Exact clear, flash, cursor, and delay behavior."
+  T010:
+    - artifact: "dev/docs/project/plan.md#T010"
+      used_for: "Visible vertex and wireframe rendering scope."
+    - artifact: "QtPy_Death_Star_Plans.ino#draw_vertices,draw_wireframe,draw_wireframe2"
+      used_for: "Source edge lists and positive-depth vertex condition."
+  T011:
+    - artifact: "dev/docs/project/plan.md#T011"
+      used_for: "Orientation, zoom, clipping, superlaser, and grid behavior."
+    - artifact: "dev/docs/project/architecture/units/display-animation-loop/behavior.yaml"
+      used_for: "Source-preserving phase order, ranges, and grid timing."
+    - artifact: "dev/docs/project/architecture/units/display-animation-loop/bindings.yaml"
+      used_for: "Nonblocking desktop event-loop integration."
+    - artifact: "QtPy_Death_Star_Plans.ino#loop"
+      used_for: "Exact angle/scale bounds, alternate Y transform, clipping, and grid draw order."
+evidence_mapping:
+  T009:
+    - upstream: "QtPy_Death_Star_Plans.ino#loop:203-238"
+      output: "dev/src/rs/Deathstar_plans/src/animation.rs"
+      evidence: "startup_flash_and_cursor_delays_follow_the_source_timeline passes."
+    - upstream: "dev/docs/project/architecture/units/display-animation-loop/behavior.yaml#side_effects"
+      output: "dev/src/rs/Deathstar_plans/src/main.rs"
+      evidence: "Animation advances from elapsed time and requests repaint after the next phase deadline."
+  T010:
+    - upstream: "QtPy_Death_Star_Plans.ino#draw_vertices,draw_wireframe,draw_wireframe2"
+      output: "dev/src/rs/Deathstar_plans/src/deathstar.rs"
+      evidence: "Host tests verify front-only vertex drawing, indexed wireframe rendering, and clip-safe lines."
+  T011:
+    - upstream: "QtPy_Death_Star_Plans.ino#loop:244-478"
+      output: "dev/src/rs/Deathstar_plans/src/animation.rs"
+      evidence: "Host test asserts 36 zoom frames, 361 turn frames, 91 up frames, 51 down frames, 13 close-up frames, and 100 ms grid steps."
+    - upstream: "QtPy_Death_Star_Plans.ino#setClipWindow"
+      output: "dev/src/rs/Deathstar_plans/src/deathstar.rs"
+      evidence: "Clip bounds include source x=27..100 and visible y=0..63."
+source_references:
+  T009:
+    source_files:
+      - file: "QtPy_Death_Star_Plans.ino"
+        methods_read: ["loop", "clearOLED"]
+    branches_preserved: 1
+    validations_preserved: 0
+    error_paths_preserved: 0
+    side_effects_preserved: 3
+    notes: "Preserves the 2 s clear delays, 100 ms white flash, 500 ms black interval, and three 300 ms cursor on/off cycles."
+  T010:
+    source_files:
+      - file: "QtPy_Death_Star_Plans.ino"
+        methods_read: ["draw_vertices", "draw_wireframe", "draw_wireframe2"]
+    branches_preserved: 1
+    validations_preserved: 0
+    error_paths_preserved: 0
+    side_effects_preserved: 3
+    notes: "Preserves front-only vertices and all active indexed equator, superlaser ring, spoke, and secondary edges."
+  T011:
+    source_files:
+      - file: "QtPy_Death_Star_Plans.ino"
+        methods_read: ["loop"]
+    branches_preserved: 12
+    validations_preserved: 4
+    error_paths_preserved: 0
+    side_effects_preserved: 3
+    notes: "Preserves source phase bounds and the distinct alternate Y transform for up/down/close-up phases."
+traceability:
+  - requirement: "REQ-002"
+    plan_item: "1.2, 3.1"
+    task: "T009"
+    files:
+      - "dev/src/rs/Deathstar_plans/src/animation.rs"
+      - "dev/src/rs/Deathstar_plans/src/main.rs"
+    source_files:
+      - "QtPy_Death_Star_Plans.ino"
+    status: "completed"
+  - requirement: "REQ-003"
+    plan_item: "2.1, 2.2, 4.1, 4.2"
+    task: "T010, T011"
+    files:
+      - "dev/src/rs/Deathstar_plans/src/deathstar.rs"
+      - "dev/src/rs/Deathstar_plans/src/animation.rs"
+      - "dev/src/rs/Deathstar_plans/src/main.rs"
+    source_files:
+      - "QtPy_Death_Star_Plans.ino"
+      - "deathstar.h"
+    status: "completed"
+protocol_violation: false
+errors: []
+warnings:
+  - "Native-window visual inspection remains pending for T015; the desktop binary remained running for a 16-second smoke test."
+  - "Implementation files are in HEAD commit b6d744a (plans); this batch did not issue a commit command."
+test_results:
+  T009:
+    command: "cargo fmt --manifest-path dev/src/rs/Deathstar_plans/Cargo.toml --check && cargo test --manifest-path dev/src/rs/Deathstar_plans/Cargo.toml"
+    passed: 15
+    failed: 0
+    skipped: 0
+    failures: []
+  T010:
+    command: "cargo test --manifest-path dev/src/rs/Deathstar_plans/Cargo.toml"
+    passed: 15
+    failed: 0
+    skipped: 0
+    failures: []
+  T011:
+    command: "cargo test --manifest-path dev/src/rs/Deathstar_plans/Cargo.toml; cargo build --manifest-path dev/src/rs/Deathstar_plans/Cargo.toml"
+    passed: 15
+    failed: 0
+    skipped: 0
+    failures: []

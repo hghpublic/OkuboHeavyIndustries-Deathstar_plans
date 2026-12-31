@@ -1,0 +1,145 @@
+metadata:
+  generated: "2026-12-31"
+  source_plan: "dev/docs/project/plan.md"
+  target_tasks: "dev/docs/project/plan.md (inline tasks)"
+
+summary:
+  total_plan_items: 10
+  covered_plan_items: 10
+  missing_plan_items: 0
+  coverage_percentage: 100.0
+  total_tasks_generated: 15
+  orphan_tasks: 0
+
+phases:
+  - phase_id: "Phase-1"
+    phase_name: "Setup"
+    items:
+      - item_id: "1.1"
+        description: "Establish the egui desktop target."
+        tasks:
+          - task_id: "T001"
+            description: "Record desktop target and egui/eframe dependency choice."
+      - item_id: "1.2"
+        description: "Scaffold the desktop app and prove the 128x64 canvas."
+        tasks:
+          - task_id: "T002"
+            description: "Create the desktop Cargo manifest and entrypoint."
+          - task_id: "T003"
+            description: "Implement and run the egui canvas window."
+  - phase_id: "Phase-2"
+    phase_name: "Foundational"
+    items:
+      - item_id: "2.1"
+        description: "Port geometry and bitmap data into static assets."
+        tasks:
+          - task_id: "T004"
+            description: "Translate explosion assets."
+          - task_id: "T005"
+            description: "Translate trench assets."
+          - task_id: "T006"
+            description: "Translate boom assets."
+          - task_id: "T007"
+            description: "Declare assets module and port Death Star vertices."
+      - item_id: "2.2"
+        description: "Implement and validate pure geometry and sequence primitives."
+        tasks:
+          - task_id: "T008"
+            description: "Implement and host-test transform and bounds helpers."
+  - phase_id: "Phase-3"
+    phase_name: "User Story 1 - Startup"
+    items:
+      - item_id: "3.1"
+        description: "Implement startup behavior."
+        tasks:
+          - task_id: "T009"
+            description: "Implement startup and cursor sequence."
+  - phase_id: "Phase-4"
+    phase_name: "User Story 2 - Geometry and grid"
+    items:
+      - item_id: "4.1"
+        description: "Render Death Star geometry."
+        tasks:
+          - task_id: "T010"
+            description: "Implement vertex and wireframe rendering."
+      - item_id: "4.2"
+        description: "Reproduce orientation, zoom, and grid."
+        tasks:
+          - task_id: "T011"
+            description: "Implement orientation, clipping, zoom, and grid."
+  - phase_id: "Phase-5"
+    phase_name: "User Story 3 - Bitmap scenes"
+    items:
+      - item_id: "5.1"
+        description: "Implement bitmap rendering and ordered playback."
+        tasks:
+          - task_id: "T012"
+            description: "Implement source-size bitmap rendering."
+          - task_id: "T013"
+            description: "Implement and test frame iteration."
+  - phase_id: "Phase-6"
+    phase_name: "User Story 4 - Repeat"
+    items:
+      - item_id: "6.1"
+        description: "Integrate repeating sequence."
+        tasks:
+          - task_id: "T014"
+            description: "Integrate the full sequence and restart behavior."
+  - phase_id: "Phase-7"
+    phase_name: "Polish and verification"
+    items:
+      - item_id: "7.1"
+        description: "Verify resource use and complete desktop acceptance."
+        tasks:
+          - task_id: "T015"
+            description: "Run host checks, desktop build/run, and full playback."
+
+missing_plan_items: []
+orphan_tasks: []
+upstream_trace:
+  - plan_item: "1.1"
+    source_requirements: ["REQ-001", "REQ-007"]
+    tasks: ["T001"]
+    full_trace: "REQ-001,REQ-007 → 1.1 → T001"
+  - plan_item: "1.2"
+    source_requirements: ["REQ-001", "REQ-002", "REQ-007"]
+    tasks: ["T002", "T003"]
+    full_trace: "REQ-001,REQ-002,REQ-007 → 1.2 → T002,T003"
+  - plan_item: "2.1"
+    source_requirements: ["REQ-003", "REQ-004", "REQ-006"]
+    tasks: ["T004", "T005", "T006", "T007"]
+    full_trace: "REQ-003,REQ-004,REQ-006 → 2.1 → T004,T005,T006,T007"
+  - plan_item: "2.2"
+    source_requirements: ["REQ-003", "REQ-004", "REQ-008"]
+    tasks: ["T008"]
+    full_trace: "REQ-003,REQ-004,REQ-008 → 2.2 → T008"
+  - plan_item: "3.1"
+    source_requirements: ["REQ-002"]
+    tasks: ["T009"]
+    full_trace: "REQ-002 → 3.1 → T009"
+  - plan_item: "4.1"
+    source_requirements: ["REQ-003"]
+    tasks: ["T010"]
+    full_trace: "REQ-003 → 4.1 → T010"
+  - plan_item: "4.2"
+    source_requirements: ["REQ-003"]
+    tasks: ["T011"]
+    full_trace: "REQ-003 → 4.2 → T011"
+  - plan_item: "5.1"
+    source_requirements: ["REQ-004", "REQ-006", "REQ-008"]
+    tasks: ["T012", "T013"]
+    full_trace: "REQ-004,REQ-006,REQ-008 → 5.1 → T012,T013"
+  - plan_item: "6.1"
+    source_requirements: ["REQ-005"]
+    tasks: ["T014"]
+    full_trace: "REQ-005 → 6.1 → T014"
+  - plan_item: "7.1"
+    source_requirements: ["REQ-001", "REQ-006", "REQ-007", "REQ-008"]
+    tasks: ["T015"]
+    full_trace: "REQ-001,REQ-006,REQ-007,REQ-008 → 7.1 → T015"
+
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "The constitution ratification date is not yet confirmed."

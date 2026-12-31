@@ -1,0 +1,205 @@
+batch_id: "B02"
+completed_tasks: ["T004", "T005", "T006", "T007", "T008"]
+blocked_tasks: []
+files_changed:
+  T004:
+    - file: "dev/src/rs/Deathstar_plans/src/assets/explosion.rs"
+      change_type: "created"
+      description: "Transcribe 96 static explosion frames and their source pointer-table order."
+  T005:
+    - file: "dev/src/rs/Deathstar_plans/src/assets/trench.rs"
+      change_type: "created"
+      description: "Transcribe 100 static trench frames and their source pointer-table order."
+  T006:
+    - file: "dev/src/rs/Deathstar_plans/src/assets/boom.rs"
+      change_type: "created"
+      description: "Transcribe 100 static boom frames and their source pointer-table order."
+  T007:
+    - file: "dev/src/rs/Deathstar_plans/src/assets.rs"
+      change_type: "created"
+      description: "Declare asset modules and add source fidelity tests."
+    - file: "dev/src/rs/Deathstar_plans/src/deathstar.rs"
+      change_type: "created"
+      description: "Store the 210 source vertices."
+    - file: "dev/src/rs/Deathstar_plans/src/main.rs"
+      change_type: "modified"
+      description: "Declare assets and geometry modules."
+  T008:
+    - file: "dev/src/rs/Deathstar_plans/src/deathstar.rs"
+      change_type: "modified"
+      description: "Add rotation, orthographic projection, clipping, frame-range helpers, and unit tests."
+    - file: "dev/docs/project/plan.md"
+      change_type: "modified"
+      description: "Mark Phase 2 setup and geometry tasks complete."
+upstream_artifacts_consumed:
+  T004:
+    - artifact: "dev/docs/project/plan.md#T004"
+      used_for: "Explosion asset scope and source reference."
+    - artifact: "dev/docs/project/spec.md#REQ-004"
+      used_for: "Frame order, dimensions, bit orientation, and placement fidelity."
+  T005:
+    - artifact: "dev/docs/project/plan.md#T005"
+      used_for: "Trench asset scope and source reference."
+    - artifact: "dev/docs/project/spec.md#REQ-004"
+      used_for: "Frame order, dimensions, bit orientation, and placement fidelity."
+  T006:
+    - artifact: "dev/docs/project/plan.md#T006"
+      used_for: "Boom asset scope and source reference."
+    - artifact: "dev/docs/project/spec.md#REQ-004"
+      used_for: "Frame order, dimensions, bit orientation, and placement fidelity."
+  T007:
+    - artifact: "dev/docs/project/plan.md#T007"
+      used_for: "Static asset and vertex module structure."
+    - artifact: "dev/docs/project/architecture/migration_boundary.yaml"
+      used_for: "Keep all translated data under the Rust crate and treat source headers as read-only."
+  T008:
+    - artifact: "dev/docs/project/plan.md#T008"
+      used_for: "Pure geometry and bounds-safe frame-range requirements."
+    - artifact: "dev/docs/project/architecture/units/display-animation-loop/behavior.yaml"
+      used_for: "Source rotation, projection, clip, and animation loop behavior."
+evidence_mapping:
+  T004:
+    - upstream: "zoom.h#explosionallArray"
+      output: "dev/src/rs/Deathstar_plans/src/assets/explosion.rs"
+      evidence: "96 names and all 49,152 frame bytes match the source order exactly."
+  T005:
+    - upstream: "trench.h#trenchallArray"
+      output: "dev/src/rs/Deathstar_plans/src/assets/trench.rs"
+      evidence: "100 names and all 51,200 frame bytes match the source order exactly."
+  T006:
+    - upstream: "boom.h#boomallArray"
+      output: "dev/src/rs/Deathstar_plans/src/assets/boom.rs"
+      evidence: "100 names and all 43,200 frame bytes match the source order exactly."
+  T007:
+    - upstream: "deathstar.h#death_sphere_vertices"
+      output: "dev/src/rs/Deathstar_plans/src/deathstar.rs#VERTICES"
+      evidence: "210 vertex tuples match source data; host tests cover count and selected source vertices."
+  T008:
+    - upstream: "QtPy_Death_Star_Plans.ino#loop"
+      output: "dev/src/rs/Deathstar_plans/src/deathstar.rs"
+      evidence: "Host tests cover Y-X-Z rotation, integer orthographic projection, clip bounds, and half-open frame ranges."
+source_references:
+  T004:
+    source_files:
+      - file: "zoom.h"
+        methods_read: []
+    branches_preserved: 0
+    validations_preserved: 0
+    error_paths_preserved: 0
+    side_effects_preserved: 0
+    notes: "All frame arrays and the explosionallArray pointer order were preserved."
+  T005:
+    source_files:
+      - file: "trench.h"
+        methods_read: []
+    branches_preserved: 0
+    validations_preserved: 0
+    error_paths_preserved: 0
+    side_effects_preserved: 0
+    notes: "All frame arrays and the trenchallArray pointer order were preserved."
+  T006:
+    source_files:
+      - file: "boom.h"
+        methods_read: []
+    branches_preserved: 0
+    validations_preserved: 0
+    error_paths_preserved: 0
+    side_effects_preserved: 0
+    notes: "All frame arrays and the boomallArray pointer order were preserved."
+  T007:
+    source_files:
+      - file: "deathstar.h"
+        methods_read: []
+    branches_preserved: 0
+    validations_preserved: 0
+    error_paths_preserved: 0
+    side_effects_preserved: 0
+    notes: "All 210 source vertex tuples were preserved in order."
+  T008:
+    source_files:
+      - file: "QtPy_Death_Star_Plans.ino"
+        methods_read: ["loop"]
+    branches_preserved: 0
+    validations_preserved: 0
+    error_paths_preserved: 0
+    side_effects_preserved: 0
+    notes: "Pure geometry and clip helpers were implemented; complete scene branches remain for later tasks."
+traceability:
+  - requirement: "REQ-003"
+    plan_item: "2.1, 2.2"
+    task: "T007, T008"
+    files:
+      - "dev/src/rs/Deathstar_plans/src/deathstar.rs"
+    source_files:
+      - "deathstar.h"
+      - "QtPy_Death_Star_Plans.ino"
+    status: "partial"
+  - requirement: "REQ-004"
+    plan_item: "2.1, 2.2"
+    task: "T004, T005, T006, T007, T008"
+    files:
+      - "dev/src/rs/Deathstar_plans/src/assets/explosion.rs"
+      - "dev/src/rs/Deathstar_plans/src/assets/trench.rs"
+      - "dev/src/rs/Deathstar_plans/src/assets/boom.rs"
+      - "dev/src/rs/Deathstar_plans/src/deathstar.rs"
+    source_files:
+      - "zoom.h"
+      - "trench.h"
+      - "boom.h"
+    status: "partial"
+  - requirement: "REQ-006"
+    plan_item: "2.1"
+    task: "T004, T005, T006, T007"
+    files:
+      - "dev/src/rs/Deathstar_plans/src/assets/explosion.rs"
+      - "dev/src/rs/Deathstar_plans/src/assets/trench.rs"
+      - "dev/src/rs/Deathstar_plans/src/assets/boom.rs"
+      - "dev/src/rs/Deathstar_plans/src/deathstar.rs"
+    source_files:
+      - "zoom.h"
+      - "trench.h"
+      - "boom.h"
+      - "deathstar.h"
+    status: "partial"
+  - requirement: "REQ-008"
+    plan_item: "2.2"
+    task: "T008"
+    files:
+      - "dev/src/rs/Deathstar_plans/src/deathstar.rs"
+    source_files:
+      - "QtPy_Death_Star_Plans.ino"
+    status: "partial"
+protocol_violation: false
+errors: []
+warnings: []
+test_results:
+  T004:
+    command: "cargo test assets::tests"
+    passed: 2
+    failed: 0
+    skipped: 0
+    failures: []
+  T005:
+    command: "cargo test assets::tests"
+    passed: 2
+    failed: 0
+    skipped: 0
+    failures: []
+  T006:
+    command: "cargo test assets::tests"
+    passed: 2
+    failed: 0
+    skipped: 0
+    failures: []
+  T007:
+    command: "cargo test deathstar::tests"
+    passed: 4
+    failed: 0
+    skipped: 0
+    failures: []
+  T008:
+    command: "cargo test deathstar::tests"
+    passed: 4
+    failed: 0
+    skipped: 0
+    failures: []

@@ -1,0 +1,12 @@
+unit: display-animation-loop
+commit: false
+candidate_splits:
+  - id: "QtPy_Death_Star_Plans.ino:201-526"
+    drivers: [concern_split]
+    rationale: >
+      The single repeating loop combines startup timing, 3D geometry rendering,
+      grid drawing, bitmap playback, and sequence control. Separate modules may
+      make the port easier to verify while keeping one runtime-triggered unit.
+    source_slice:
+      file: QtPy_Death_Star_Plans.ino
+      lines: [201, 526]

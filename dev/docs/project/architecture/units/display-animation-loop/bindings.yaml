@@ -1,0 +1,15 @@
+unit: display-animation-loop
+bindings:
+  - type: convention
+    name: "Arduino setup() and loop() runtime callbacks"
+    source_loc: "QtPy_Death_Star_Plans.ino:40,201"
+    target: "Desktop application entrypoint and repeating egui repaint/update loop"
+    must_appear_in_target: true
+    notes: "Use a native egui window integration and schedule animation updates without blocking the UI event loop."
+  - type: convention
+    name: "U8g2 SSD1306 128x64 hardware-I2C display"
+    source_loc: "QtPy_Death_Star_Plans.ino:17"
+    target: "Scaled monochrome 128x64 canvas in the egui desktop window"
+    must_appear_in_target: true
+    notes: "Preserve source pixel coordinates and draw colors; no physical OLED or I2C integration is in scope."
+runtime_config: []

@@ -1,0 +1,31 @@
+unit: display-animation-loop
+side_effects:
+  - source_loc: "QtPy_Death_Star_Plans.ino:42"
+    effect: "Initializes the SSD1306 display through U8g2."
+    must_preserve: true
+  - source_loc: "QtPy_Death_Star_Plans.ino:203-238"
+    effect: "Clears the display, flashes the screen, and shows a cursor three times with programmed delays."
+    must_preserve: true
+  - source_loc: "QtPy_Death_Star_Plans.ino:203-526"
+    effect: "Draws startup, geometry, grid, and bitmap animation frames to the OLED."
+    must_preserve: true
+branches:
+  - source_loc: "QtPy_Death_Star_Plans.ino:244-478"
+    condition: "Animation scale and angle loops advance through their source bounds."
+    behavior: "Progressively zooms and rotates the 210-vertex sphere, then transitions to the grid."
+    must_preserve: true
+  - source_loc: "QtPy_Death_Star_Plans.ino:504-520"
+    condition: "Each bitmap sequence loop advances from index 1 to its exclusive length bound."
+    behavior: "Plays explosion indices 1-95, trench indices 1-99, and boom indices 1-99 in order."
+    must_preserve: true
+  - source_loc: "QtPy_Death_Star_Plans.ino:504-520"
+    condition: "Bitmap frames are drawn with their source dimensions and coordinates."
+    behavior: "Explosion and trench frames use 62x64 at (32,0); boom frames use 64x54 at (32,5), with 100 ms programmed delays."
+    must_preserve: true
+  - source_loc: "QtPy_Death_Star_Plans.ino:201-203,522-526"
+    condition: "Arduino runtime invokes loop() again after the final delay."
+    behavior: "Restarts the entire animation after the ending pause."
+    must_preserve: true
+error_paths: []
+concurrency:
+  model: sync

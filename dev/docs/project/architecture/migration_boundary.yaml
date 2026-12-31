@@ -1,0 +1,49 @@
+user_intent:
+  raw_request: "Create a Rust port under dev/src/rs/Deathstar_plans."
+  inferred_acceptance:
+    - "The Rust desktop application reproduces the current 128x64 display animation in an egui window."
+    - "Original forked Arduino files remain unchanged."
+  cleanup_required: false
+strategy: minimal_runtime
+runtime_reachable:
+  - dev/src/rs/Deathstar_plans/Cargo.toml
+  - dev/src/rs/Deathstar_plans/src/main.rs
+  - dev/src/rs/Deathstar_plans/src/display.rs
+  - dev/src/rs/Deathstar_plans/src/animation.rs
+  - dev/src/rs/Deathstar_plans/src/deathstar.rs
+  - dev/src/rs/Deathstar_plans/src/assets.rs
+  - dev/src/rs/Deathstar_plans/src/assets/explosion.rs
+  - dev/src/rs/Deathstar_plans/src/assets/trench.rs
+  - dev/src/rs/Deathstar_plans/src/assets/boom.rs
+must_rewrite:
+  - path: dev/src/rs/Deathstar_plans/Cargo.toml
+    reason: "New Rust project manifest required for the requested target."
+  - path: dev/src/rs/Deathstar_plans/src/main.rs
+    reason: "New Rust desktop application entrypoint required."
+  - path: dev/src/rs/Deathstar_plans/src/display.rs
+    reason: "New egui 128x64 monochrome canvas and desktop rendering adapter required."
+  - path: dev/src/rs/Deathstar_plans/src/animation.rs
+    reason: "New Rust implementation of the repeating scene sequence required."
+  - path: dev/src/rs/Deathstar_plans/src/deathstar.rs
+    reason: "New Rust geometry, projection, and wireframe rendering required."
+  - path: dev/src/rs/Deathstar_plans/src/assets.rs
+    reason: "New Rust asset module declarations required for the static image data."
+  - path: dev/src/rs/Deathstar_plans/src/assets/explosion.rs
+    reason: "Explosion bitmap data must be represented in Rust static storage."
+  - path: dev/src/rs/Deathstar_plans/src/assets/trench.rs
+    reason: "Trench bitmap data must be represented in Rust static storage."
+  - path: dev/src/rs/Deathstar_plans/src/assets/boom.rs
+    reason: "Boom bitmap data must be represented in Rust static storage."
+copy_as_is: []
+legacy_allowed_to_remain:
+  - QtPy_Death_Star_Plans.ino
+  - deathstar.h
+  - zoom.h
+  - trench.h
+  - boom.h
+defer_cleanup: []
+full_rewrite_reason: null
+implementation_rule: >
+  Add the Rust port only under dev/src/rs/Deathstar_plans. The source anchors
+  are read-only references and must not be edited, moved, reformatted, or
+  deleted. Do not infer rewrite scope from the source anchors.

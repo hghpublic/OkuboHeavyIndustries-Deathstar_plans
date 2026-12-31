@@ -1,0 +1,119 @@
+metadata:
+  generated: "2026-12-31"
+  source_spec: "dev/docs/project/spec.md"
+  target_plan: "dev/docs/project/plan.md"
+
+summary:
+  total_requirements: 8
+  covered_requirements: 8
+  missing_requirements: 0
+  coverage_percentage: 100.0
+
+requirements:
+  - req_id: "REQ-001"
+    req_description: "Add the Rust project under the requested path and preserve original source files."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1, Phase-7"
+      phase_name: "Setup and verification"
+      items:
+        - item_id: "1.1"
+          description: "Establish the egui desktop target."
+        - item_id: "1.2"
+          description: "Scaffold the desktop app and 128x64 canvas."
+        - item_id: "7.1"
+          description: "Verify desktop playback and original-source preservation."
+  - req_id: "REQ-002"
+    req_description: "Display the desktop canvas and reproduce the startup sequence."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1, Phase-3"
+      phase_name: "Setup and startup"
+      items:
+        - item_id: "1.2"
+          description: "Prove the egui window and canvas."
+        - item_id: "3.1"
+          description: "Implement startup behavior."
+  - req_id: "REQ-003"
+    req_description: "Render the Death Star geometry and grid sequence."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-2, Phase-4"
+      phase_name: "Foundational and geometry story"
+      items:
+        - item_id: "2.1"
+          description: "Port geometry data."
+        - item_id: "2.2"
+          description: "Implement geometry primitives."
+        - item_id: "4.1"
+          description: "Render wireframe."
+        - item_id: "4.2"
+          description: "Implement zoom and grid."
+  - req_id: "REQ-004"
+    req_description: "Preserve bitmap data, frame selection, and scene order."
+    priority: "P2"
+    plan_mapping:
+      phase: "Phase-2, Phase-5"
+      phase_name: "Assets and bitmap story"
+      items:
+        - item_id: "2.1"
+          description: "Port static bitmap assets."
+        - item_id: "5.1"
+          description: "Implement bitmap playback."
+  - req_id: "REQ-005"
+    req_description: "Repeat the complete animation after the ending pause."
+    priority: "P2"
+    plan_mapping:
+      phase: "Phase-6"
+      phase_name: "Repeat story"
+      items:
+        - item_id: "6.1"
+          description: "Integrate the repeating sequence."
+  - req_id: "REQ-006"
+    req_description: "Keep large assets static and within target memory."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-2, Phase-5, Phase-7"
+      phase_name: "Assets and verification"
+      items:
+        - item_id: "2.1"
+          description: "Port assets to static storage."
+        - item_id: "5.1"
+          description: "Render bitmap assets without copies."
+        - item_id: "7.1"
+          description: "Verify resource use."
+  - req_id: "REQ-007"
+    req_description: "Build and run the egui desktop application."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1, Phase-7"
+      phase_name: "Target setup and verification"
+      items:
+        - item_id: "1.1"
+          description: "Establish the egui desktop target."
+        - item_id: "1.2"
+          description: "Prove the native desktop window."
+        - item_id: "7.1"
+          description: "Complete desktop acceptance."
+  - req_id: "REQ-008"
+    req_description: "Validate pure logic on host and visual rendering on desktop."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-2, Phase-5, Phase-7"
+      phase_name: "Foundational, bitmap, and verification"
+      items:
+        - item_id: "2.2"
+          description: "Add host geometry checks."
+        - item_id: "5.1"
+          description: "Check bitmap sequence bounds."
+        - item_id: "7.1"
+          description: "Run desktop build, playback, and visual validation."
+
+missing_requirements: []
+orphan_plan_items: []
+
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "The constitution ratification date is not yet confirmed."
