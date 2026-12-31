@@ -1,0 +1,12 @@
+{
+    "folders": [
+        {
+            "path": "..",
+            "name": "root"
+        },
+        {
+            "path": "../dev/src/rs/Deathstar_plans",
+            "name": "Deathstar_plans"
+        }
+    ]
+}
