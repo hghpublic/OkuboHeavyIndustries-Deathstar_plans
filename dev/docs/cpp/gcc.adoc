@@ -9,3 +9,8 @@ printf 'import std;\nint main() { std::println("Hello from GCC 16!"); }\n' | g++
 g++-16 -std=c++26 -fmodules -fsearch-include-path -c bits/std.cc
 printf 'import std;\nint main() { std::println("Hello from GCC 16!"); }\n' | g++-16 -std=c++26 -fmodules -xc++ - -o test && ./test
 ----
+
+----
+g++-16 -std=c++26 -fmodules -fsearch-include-path -c bits/std.cc
+printf 'import std;\nint main() {}' | g++-16 -std=c++26 -fmodules -xc++ -c - 
+----
